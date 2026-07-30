@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us | Crustella</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="bakery-particles">
+
+<span>✨</span>
+<span>✦</span>
+<span>✨</span>
+<span>✧</span>
+
+</div>
+
+<div class="falling-leaves">
+
+<span>🍂</span>
+<span>🍂</span>
+<span>🍁</span>
+<span>🍂</span>
+<span>🍃</span>
+<span>🍂</span>
+<span>🍁</span>
+<span>🍂</span>
+
+</div>
+
+
+<header>
+<div class="container">
+<div class="navbar">
+
+<div class="logo">
+<img src="logo.png" alt="Crustella Logo">
+<h2>Crustella</h2>
+</div>
+
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html" class="active">About</a></li>
+<li><a href="menu.html">Menu</a></li>
+<li><a href="review.html">Reviews</a></li>
+<li><a href="checkout.html">Checkout</a></li>
+<li><a href="order-status.html">Track Order</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li>
+<a href="checkout.html" class="cart-icon-link">
+<i class="fa-solid fa-cart-shopping"></i>
+<span id="cartCount">0</span>
+</a>
+</li>
+</ul>
+</nav>
+
+</div>
+</div>
+</header>
+
+
+<main>
+
+<section class="hero fade">
+<div class="container hero-content">
+
+<div class="hero-text">
+<h1>About Crustella</h1>
+
+<p>
+Crustella is a campus-based online bakery ordering system
+created to provide students, teachers, staff, and visitors
+with a simple and convenient way to order freshly baked foods.
+</p>
+
+</div>
+
+<div class="hero-image">
+<img src="hero.jpg" alt="Crustella Bakery">
+</div>
+
+</div>
+</section>
+
+
+<section class="fade">
+<div class="container">
+
+<h2 class="title">Mission & Vision</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="product-info">
+
+<i class="fa-solid fa-bullseye"></i>
+
+<h3>Our Mission</h3>
+
+<p>
+To provide fresh and delicious bakery products while
+offering a convenient and reliable online ordering
+experience inside the school community.
+</p>
+
+</div>
+</div>
+
+
+<div class="card">
+<div class="product-info">
+
+<i class="fa-solid fa-eye"></i>
+
+<h3>Our Vision</h3>
+
+<p>
+To become a trusted campus bakery that delivers
+quality products, excellent service, and a better
+ordering experience.
+</p>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<section class="fade">
+<div class="container">
+
+<h2 class="title">Our Values</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="product-info">
+
+<i class="fa-solid fa-star"></i>
+
+<h3>Quality</h3>
+
+<p>
+We focus on preparing every product using quality
+ingredients and careful preparation.
+</p>
+
+</div>
+</div>
+
+
+<div class="card">
+<div class="product-info">
+
+<i class="fa-solid fa-users"></i>
+
+<h3>Community</h3>
+
+<p>
+We serve students, teachers, staff, and visitors
+with dedication and respect.
+</p>
+
+</div>
+</div>
+
+
+<div class="card">
+<div class="product-info">
+
+<i class="fa-solid fa-heart"></i>
+
+<h3>Care</h3>
+
+<p>
+Every order is handled with attention to provide
+a satisfying customer experience.
+</p>
+
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="fade">
+<div class="container">
+
+<div class="card" style="text-align:center;padding:50px;">
+
+<h2 style="color:#8B5E3C;margin-bottom:20px;">
+Why Choose Crustella?
+</h2>
+
+<p style="margin-bottom:30px;">
+Fresh products, easy ordering, live order tracking,
+and reliable campus bakery service.
+</p>
+
+<a href="menu.html" class="btn">
+<i class="fa-solid fa-basket-shopping"></i>
+View Our Foods
+</a>
+
+</div>
+
+</div>
+</section>
+
+
+</main>
+
+
+<footer>
+<div class="container">
+
+<h3>Crustella</h3>
+
+<p>
+Freshly baked products with easy online ordering.
+</p>
+
+<p>
+© 2026 Crustella Ordering System. All Rights Reserved.
+</p>
+
+</div>
+</footer>
+
+
+<a href="#" class="top-btn">
+<i class="fa-solid fa-arrow-up"></i>
+</a>
+
+
+<script src="cart.js"></script>
+<script src="script.js"></script>
+<script>
+
+document.querySelectorAll("a").forEach(link=>{
+
+
+link.addEventListener("click",()=>{
+
+
+sessionStorage.setItem(
+"visitedCrustella",
+"true"
+);
+
+
+});
+
+
+});
+
+
+
+const intro =
+document.getElementById("introScreen");
+
+
+
+if(intro){
+
+
+if(sessionStorage.getItem("visitedCrustella")){
+
+
+intro.style.display="none";
+
+
+}else{
+
+
+setTimeout(()=>{
+
+
+intro.style.opacity="0";
+
+
+sessionStorage.setItem(
+"visitedCrustella",
+"true"
+);
+
+
+setTimeout(()=>{
+
+intro.style.display="none";
+
+},800);
+
+
+},5000);
+
+
+}
+
+
+}
+
+</script>
+<script>
+
+const page =
+window.location.pathname.split("/").pop();
+
+
+const nav =
+performance.getEntriesByType("navigation")[0];
+
+
+if(
+page !== "index.html"
+&&
+page !== ""
+&&
+nav.type === "reload"
+){
+
+
+sessionStorage.removeItem(
+"crustellaShown"
+);
+
+
+sessionStorage.removeItem(
+"crustellaNavigated"
+);
+
+
+
+window.location.replace(
+"index.html"
+);
+
+
+}
+
+</script>
+<audio id="bakeryMusic" loop>
+    <source src="crustella_intro.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+const music = document.getElementById("bakeryMusic");
+
+
+// Kunin ang dating volume/time
+let savedTime = localStorage.getItem("bakeryMusicTime");
+
+
+if(savedTime){
+
+    music.currentTime = savedTime;
+
+}
+
+
+// Ibalik ang play state
+if(localStorage.getItem("bakeryMusicPlaying") === "true"){
+
+    music.play().catch(()=>{});
+
+}
+
+
+
+// Save habang tumutugtog
+setInterval(()=>{
+
+
+    if(!music.paused){
+
+        localStorage.setItem(
+            "bakeryMusicTime",
+            music.currentTime
+        );
+
+    }
+
+
+},1000);
+
+
+
+</script>
+<!-- LIVE ORDER POPUP -->
+
+<div id="liveOrderPopup"></div>
+<script src="page-transition.js"></script>
+
+<script type="module" src="live-orders-popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Checkout | Crustella</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="bakery-particles">
+
+<span>✨</span>
+<span>✦</span>
+<span>✨</span>
+<span>✧</span>
+
+</div>
+
+
+<div class="falling-leaves">
+
+<span>🍂</span>
+<span>🍂</span>
+<span>🍁</span>
+<span>🍂</span>
+<span>🍃</span>
+<span>🍂</span>
+<span>🍁</span>
+<span>🍂</span>
+
+</div>
+
+
+
+
+<header>
+
+<div class="container">
+
+<div class="navbar">
+
+
+<div class="logo">
+
+<img src="logo.png">
+
+<h2>
+Crustella
+</h2>
+
+</div>
+
+
+
+<nav>
+
+<ul>
+
+
+<li>
+<a href="index.html">
+Home
+</a>
+</li>
+
+
+<li>
+<a href="about.html">
+About
+</a>
+</li>
+
+
+<li>
+<a href="menu.html">
+Menu
+</a>
+</li>
+
+
+<li>
+<a href="review.html">
+Reviews
+</a>
+</li>
+
+
+<li>
+<a href="checkout.html" class="active">
+Checkout
+</a>
+</li>
+
+
+<li>
+<a href="order-status.html">
+Track Order
+</a>
+</li>
+
+
+<li>
+<a href="contact.html">
+Contact
+</a>
+</li>
+
+
+<li>
+
+<a href="checkout.html" class="cart-icon-link">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<span id="cartCount">
+0
+</span>
+
+</a>
+
+</li>
+
+
+</ul>
+
+</nav>
+
+
+</div>
+
+</div>
+
+</header>
+
+
+
+
+
+
+<main>
+
+
+<section class="fade">
+
+
+<div class="container">
+
+
+<h1 class="title">
+
+Checkout
+
+</h1>
+
+
+
+<div id="cartContainer"></div>
+
+
+
+<h2 class="cart-total" id="cartTotal">
+
+Total: ₱0.00
+
+</h2>
+
+
+
+
+
+
+
+<div class="card">
+
+<div class="product-info">
+
+
+<i class="fa-solid fa-receipt"></i>
+
+
+<h2>
+Order Summary
+</h2>
+
+
+<div id="orderSummary">
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+<div class="card">
+
+<div class="product-info">
+
+
+
+<i class="fa-solid fa-money-bill"></i>
+
+
+<h2>
+Payment Information
+</h2>
+
+
+
+
+
+<select id="paymentMethod">
+
+
+<option value="">
+Select Payment
+</option>
+
+
+<option value="Cash">
+Cash Payment
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+<div id="cashBox" style="display:none">
+
+
+<input
+
+type="number"
+
+id="cashReceived"
+
+placeholder="Input The Exact Money You Will Give / Total Payment"
+
+>
+
+
+
+
+
+<div class="card">
+
+
+<p>
+
+Total:
+
+<b id="paymentTotal">
+₱0.00
+</b>
+
+</p>
+
+
+
+<p>
+
+Cash:
+
+<b id="paymentCash">
+₱0.00
+</b>
+
+</p>
+
+
+
+<p>
+
+Change:
+
+<b id="paymentChange">
+₱0.00
+</b>
+
+</p>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="card">
+
+
+<div class="product-info">
+
+
+
+<i class="fa-solid fa-user"></i>
+
+
+<h2>
+Customer Information
+</h2>
+
+
+
+<p>
+Fill up your details to complete your order.
+</p>
+
+
+
+
+
+
+<form id="checkoutForm">
+
+
+
+
+
+<input
+
+type="text"
+
+id="customerName"
+
+placeholder="Full Name"
+
+required
+
+>
+
+
+
+
+
+
+
+
+<input
+
+type="text"
+
+id="studentInfo"
+
+placeholder="Grade & Section / Student ID"
+
+required
+
+>
+
+
+
+
+
+
+
+<input
+
+type="text"
+
+id="buildingName"
+
+placeholder="Building Name"
+
+required
+
+>
+
+
+
+
+
+
+
+
+<input
+
+type="tel"
+
+id="contactNumber"
+
+placeholder="Contact Number"
+
+required
+
+>
+
+
+
+
+
+
+
+<textarea
+
+id="orderNote"
+
+placeholder="Order Notes (Optional)"
+
+></textarea>
+
+
+
+
+
+
+
+
+
+<button
+
+class="btn"
+
+type="submit"
+
+>
+
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+
+Place Order
+
+
+</button>
+
+
+
+
+
+
+
+</form>
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+
+
+
+
+
+<footer>
+
+
+<div class="container">
+
+
+<h3>
+Crustella
+</h3>
+
+
+<p>
+Freshly baked products with easy online ordering.
+</p>
+
+
+<p>
+© 2026 Crustella Ordering System
+</p>
+
+
+
+</div>
+
+
+</footer>
+
+
+
+
+
+
+
+<a href="#" class="top-btn">
+
+<i class="fa-solid fa-arrow-up"></i>
+
+</a>
+
+
+
+
+
+
+
+
+<script src="cart.js"></script>
+
+<script type="module" src="checkout.js"></script>
+
+<script src="script.js"></script>
+
+
+<div id="liveOrderPopup"></div>
+
+
+
+
+
+
+
+<script>
+
+
+const paymentMethod =
+document.getElementById(
+"paymentMethod"
+);
+
+
+
+const cashBox =
+document.getElementById(
+"cashBox"
+);
+
+
+
+
+
+if(paymentMethod && cashBox){
+
+
+
+paymentMethod.addEventListener(
+"change",
+function(){
+
+
+
+if(this.value === "Cash"){
+
+
+cashBox.style.display =
+"block";
+
+
+}
+
+else{
+
+
+cashBox.style.display =
+"none";
+
+
+}
+
+
+
+}
+
+);
+
+
+
+}
+
+
+
+
+</script>
+
+
+<div id="thankYouScreen" class="thankyou-screen">
+
+    <div class="thankyou-card">
+
+        <img src="logo.png" class="thankyou-logo">
+
+        <h1>Thank You!</h1>
+
+        <p>
+            Your order has been successfully received.
+            Please wait while we prepare your Order Status...
+        </p>
+
+        <div class="thankyou-loader">
+            <span></span>
+        </div>
+
+        <div class="thankyou-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="thankyouVoice">
+    <source src="thankyou.mp3" type="audio/mpeg">
+</audio>
+<script type="module" src="live-orders-popup.js"></script>
+
+<script src="page-transition.js"></script>
+
+</body>
+
+</html>

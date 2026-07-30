@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Admin Dashboard | Crustella</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+</head>
+
+
+<body>
+
+
+
+<div class="falling-leaves">
+
+<span>🍂</span>
+<span>🍂</span>
+<span>🍁</span>
+<span>🍂</span>
+<span>🍃</span>
+<span>🍂</span>
+<span>🍁</span>
+<span>🍂</span>
+
+</div>
+
+
+
+
+<header>
+
+<div class="container">
+
+<div class="navbar">
+
+
+
+<div class="logo">
+
+<img src="logo.png" alt="Crustella Logo">
+
+<h2>Admin Panel</h2>
+
+</div>
+
+
+
+
+<nav>
+
+<ul>
+
+
+<li>
+
+<a href="dashboard.html" class="active">
+
+Dashboard
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="index.html">
+
+Website
+
+</a>
+
+</li>
+
+
+
+<li>
+
+<a href="login.html" id="logoutBtn">
+
+Logout
+
+</a>
+
+</li>
+
+
+
+</ul>
+
+</nav>
+
+
+
+</div>
+
+</div>
+
+</header>
+
+
+
+
+
+<main>
+
+
+<section class="fade">
+
+
+<div class="container">
+
+
+
+<h1 class="title">
+
+Order Dashboard
+
+</h1>
+
+
+
+
+
+<div class="stats">
+
+
+
+<div class="stat-card">
+
+<h2 id="statTodayOrders">
+0
+</h2>
+
+<p>
+Today's Orders
+</p>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<h2 id="statPending">
+0
+</h2>
+
+<p>
+Pending
+</p>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<h2 id="statPreparing">
+0
+</h2>
+
+<p>
+Preparing
+</p>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<h2 id="statCompleted">
+0
+</h2>
+
+<p>
+Completed
+</p>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<h2 id="statCancelled">
+0
+</h2>
+
+<p>
+Cancelled
+</p>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<h2 id="statRevenue">
+₱0
+</h2>
+
+<p>
+Revenue
+</p>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<h2 id="statAvgRating">
+0 ★
+</h2>
+
+<p>
+Average Rating
+</p>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<h2 id="statTotalReviews">
+0
+</h2>
+
+<p>
+Total Reviews
+</p>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+<h2 id="statBestSeller">
+—
+</h2>
+
+<p>
+Top Product
+</p>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<input
+type="text"
+id="searchOrder"
+placeholder="Search Customer Name or Order ID">
+
+
+
+
+
+
+<h2 class="title" style="margin-top:50px">
+
+Product Stocks
+
+</h2>
+
+
+
+
+<div id="stocksContainer" class="cards">
+
+
+</div>
+
+
+
+
+
+
+
+
+<h2 class="title" style="margin-top:50px">
+
+Customer Orders
+
+</h2>
+
+
+
+
+<div id="ordersContainer">
+
+
+</div>
+
+
+
+
+
+
+
+<!-- RECENT REVIEWS -->
+
+<div id="recentReviewsSection" style="display:none;">
+
+
+<div class="card recent-review-card">
+
+
+
+<h2>
+
+<i class="fa-solid fa-comments"></i>
+
+Recent Reviews
+
+
+</h2>
+
+
+
+
+<div id="recentReviews">
+
+
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</section>
+
+
+</main>
+
+<!-- SCRIPTS -->
+
+
+<script src="auth-guard.js"></script>
+
+
+<script type="module" src="dashboard.js"></script>
+
+
+<script type="module" src="admin.js"></script>
+
+
+<script src="script.js"></script>
+
+
+
+
+
+<!-- DASHBOARD WELCOME OVERLAY -->
+
+
+<div id="dashboardWelcome" class="dashboard-welcome">
+
+
+<div class="welcome-box">
+
+
+<img src="logo.png" class="welcome-logo">
+
+
+
+<h1>
+Welcome Back!
+</h1>
+
+
+
+<p>
+Loading Crustella Admin Dashboard...
+</p>
+
+
+
+
+<div class="loading-bar">
+
+<span></span>
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<audio id="dashboardIntro" preload="auto">
+
+
+<source src="dashboard-intro.mp3" type="audio/mpeg">
+
+
+</audio>
+
+
+
+
+
+
+<script>
+
+
+window.addEventListener("load",()=>{
+
+
+const overlay = 
+document.getElementById(
+"dashboardWelcome"
+);
+
+
+
+const audio =
+document.getElementById(
+"dashboardIntro"
+);
+
+
+
+
+if(!overlay || !audio)
+return;
+
+
+
+
+
+// Huwag mag play kapag normal refresh
+
+if(
+sessionStorage.getItem(
+"playDashboardIntro"
+)!=="true"
+){
+
+
+overlay.style.display="none";
+
+
+return;
+
+
+}
+
+
+
+
+
+
+// One time play lang
+
+
+sessionStorage.removeItem(
+"playDashboardIntro"
+);
+
+
+
+
+
+overlay.style.display="flex";
+
+overlay.style.opacity="1";
+
+
+
+
+
+audio.currentTime=0;
+
+
+
+
+
+audio.play().catch(error=>{
+
+
+console.log(error);
+
+
+});
+
+
+
+
+
+
+audio.addEventListener(
+"ended",
+()=>{
+
+
+
+overlay.style.opacity="0";
+
+
+
+setTimeout(()=>{
+
+
+overlay.style.display="none";
+
+
+},700);
+
+
+
+});
+
+
+
+
+
+
+
+// fallback kung hindi matapos
+
+
+setTimeout(()=>{
+
+
+
+if(
+overlay.style.display!=="none"
+){
+
+
+
+overlay.style.opacity="0";
+
+
+
+setTimeout(()=>{
+
+
+overlay.style.display="none";
+
+
+},700);
+
+
+
+}
+
+
+
+},10000);
+
+
+
+
+
+});
+
+
+
+</script>
+
+
+
+<script type="module" src="live-orders-popup.js"></script>
+</body>
+
+</html>
